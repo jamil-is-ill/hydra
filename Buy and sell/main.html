@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dragon & Dinosaur Emporium</title>
+  <meta name="description" content="Buy playful dragons and dinosaurs — plush, models, and mythical companions." />
+  <style>
+    :root{--accent:#ff5c8a;--muted:#6b7280;--card:#fff;--bg:#f7f8fb}
+    *{box-sizing:border-box}body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; background:var(--bg); color:#0f172a}
+    header{background:linear-gradient(90deg,#111827 0%, #0b1220 100%); color:#fff;padding:28px 20px}
+    .container{max-width:1100px;margin:0 auto;padding:20px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;display:flex;align-items:center;justify-content:center;background:#fff1f6;border-radius:12px}
+    h1{margin:0;font-size:20px}
+    p.lead{color:#d1d5db;margin:6px 0 0;font-size:14px}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:28px}
+    .hero-card{background:linear-gradient(180deg,#fff,#fbfcff);padding:28px;border-radius:12px;box-shadow:0 6px 20px rgba(2,6,23,0.08)}
+    .cta{display:inline-block;background:var(--accent);color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:600}
+
+    .product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin-top:22px}
+    .card{background:var(--card);padding:14px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.05);display:flex;flex-direction:column;gap:12px}
+    .media{height:140px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+    .title{font-weight:700;margin:0}
+    .price{color:var(--accent);font-weight:700}
+    .muted{color:var(--muted);font-size:13px}
+
+    .controls{display:flex;gap:8px}
+    button{cursor:pointer;border:0;background:#0b1220;color:#fff;padding:8px 12px;border-radius:8px}
+    .outline{background:transparent;color:var(--accent);border:1px solid #fde8ef}
+
+    footer{padding:28px 20px;margin-top:28px;color:#6b7280}
+    .flex{display:flex;gap:12px;align-items:center}
+
+    /* cart */
+    .cart-btn{position:relative}
+    .cart-count{position:absolute;top:-8px;right:-8px;background:#ff6b6b;color:#fff;border-radius:999px;padding:4px 7px;font-size:12px}
+
+    /* responsive */
+    @media (max-width:900px){.hero{grid-template-columns:1fr;}.hero-card{order:2}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="brand">
+        <div class="logo" aria-hidden>
+          <!-- tiny combined dragon + dino icon -->
+          <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="64" height="64" rx="12" fill="#fff"/>
+            <path d="M18 40c6-6 12-6 18-2 8 6 14 2 20-2" stroke="#ff5c8a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="22" cy="26" r="4" fill="#0f172a"/>
+            <path d="M44 18c2 6-2 10-6 12" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Dragon & Dinosaur Emporium</h1>
+          <p class="lead">Mythical companions, collectible models, and roaringly cute plush — shipped worldwide.</p>
+        </div>
+        <div style="margin-left:auto;display:flex;align-items:center;gap:14px">
+          <div class="cart-btn">
+            <button id="openCart" aria-label="Open cart">🛒 Cart</button>
+            <div class="cart-count" id="cartCount" style="display:none">0</div>
+          </div>
+          <a href="#products" class="cta">Shop now</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <h2 style="font-size:24px;margin:0 0 8px">Find your perfect companion</h2>
+        <p class="muted">Explore artisan-made dragons and scientifically-inspired (but friendly) dinosaurs. Filter by material, size, and temperament.</p>
+
+        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+          <label class="muted">Category
+            <select id="categoryFilter" style="margin-left:8px;padding:6px;border-radius:8px;border:1px solid #e6e9ef">
+              <option value="all">All</option>
+              <option value="dragon">Dragons</option>
+              <option value="dinosaur">Dinosaurs</option>
+            </select>
+          </label>
+
+          <label class="muted">Sort
+            <select id="sortFilter" style="margin-left:8px;padding:6px;border-radius:8px;border:1px solid #e6e9ef">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: low → high</option>
+              <option value="price-desc">Price: high → low</option>
+            </select>
+          </label>
+        </div>
+
+        <div style="margin-top:20px;display:flex;gap:12px">
+          <a href="#products" class="cta">Browse collection</a>
+          <button class="outline" onclick="alert('Pretend checkout flow — this is a demo site.')">Pre-order a hatchling</button>
+        </div>
+
+        <hr style="margin:18px 0;border:none;border-top:1px dashed #eef2ff"/>
+        <div style="display:flex;gap:12px;align-items:center">
+          <div style="width:72px;height:72px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(2,6,23,0.06)">
+            <!-- dragon SVG -->
+            <svg width="52" height="52" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 36c6-10 20-12 28-6 4 3 6 8 6 12-8 6-18 8-30 4" stroke="#0b1220" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="#fff"/>
+              <path d="M26 28c2-6 8-8 12-6" stroke="#ff5c8a" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-weight:700">Free care guide</div>
+            <div class="muted">Every purchase includes a beginner-friendly care and toy guide.</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="padding:16px;border-radius:12px;display:flex;align-items:center;justify-content:center">
+        <!-- big hero illustration -->
+        <svg viewBox="0 0 600 400" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1">
+              <stop offset="0" stop-color="#ffecd2"/>
+              <stop offset="1" stop-color="#fcb69f"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="600" height="400" rx="18" fill="#fff" stroke="#eef2ff" />
+          <!-- playful dragon on left -->
+          <g transform="translate(60,80)">
+            <ellipse cx="90" cy="120" rx="80" ry="40" fill="#fde8ef" />
+            <path d="M30 120 q40 -80 120 -70 q40 3 70 30 q-20 -10 -40 6 q-10 12 -60 18 q-30 0 -90 16" fill="#ff5c8a"/>
+            <circle cx="70" cy="70" r="10" fill="#111827"/>
+            <path d="M100 80 q20 -30 38 -10" stroke="#111" stroke-width="3" fill="none"/>
+          </g>
+          <!-- dinosaur on right -->
+          <g transform="translate(300,120)">
+            <rect x="20" y="40" width="140" height="70" rx="22" fill="#e6f7ff"/>
+            <path d="M10 80 q40 -40 120 -16" fill="#7fd3ff"/>
+            <circle cx="60" cy="50" r="8" fill="#0b1220"/>
+            <path d="M32 108 q30 20 88 12" stroke="#0b1220" stroke-width="3" fill="none"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section id="products">
+      <h3 style="margin-top:30px">Featured items</h3>
+      <div class="product-grid" id="grid">
+        <!-- product cards inserted by JS -->
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="flex" style="justify-content:space-between;align-items:flex-start">
+        <div>
+          <strong>Dragon & Dinosaur Emporium</strong>
+          <div class="muted">Handmade & imaginative — © 2025</div>
+        </div>
+        <div class="muted">Contact: hello@dradino.example | Shipping worldwide</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Simple cart modal -->
+  <div id="cartModal" style="position:fixed;right:20px;bottom:20px;background:#fff;padding:14px;border-radius:12px;box-shadow:0 12px 40px rgba(2,6,23,0.12);display:none;min-width:300px">
+    <h4 style="margin:0 0 8px">Your cart</h4>
+    <div id="cartItems" style="max-height:220px;overflow:auto"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+      <div class="muted">Total:</div>
+      <div style="font-weight:700" id="cartTotal">$0.00</div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px">
+      <button id="checkoutBtn">Checkout</button>
+      <button class="outline" id="closeCart">Close</button>
+    </div>
+  </div>
+
+  <script>
+    // sample product data
+    const products = [
+      {id:1,title:'Crimson Hatchling Dragon',category:'dragon',price:129.00,desc:'Plush dragon with embroidered scales. 12" wingspan.'},
+      {id:2,title:'Feathered Raptor Model',category:'dinosaur',price:79.00,desc:'Articulated 1:18 scale raptor model.'},
+      {id:3,title:'Elder Flame Dragon Bust',category:'dragon',price:349.00,desc:'Polyresin museum-quality bust.'},
+      {id:4,title:'Triceratops Plush Buddy',category:'dinosaur',price:59.00,desc:'Soft, squishy triceratops for bedtime.'},
+      {id:5,title:'Dragon Egg Lamp',category:'dragon',price:89.00,desc:'Ambient lamp — egg glows softly.'},
+      {id:6,title:'Jurassic Terrain Playset',category:'dinosaur',price:139.00,desc:'Modular playset with fossil dig area.'}
+    ];
+
+    const grid = document.getElementById('grid');
+    const cart = [];
+
+    function renderProducts(list){
+      grid.innerHTML = '';
+      list.forEach(p=>{
+        const card = document.createElement('div');card.className='card';
+        card.innerHTML = `
+          <div class="media" style="background:linear-gradient(180deg,#fff,#fbfdff)">
+            <svg width="140" height="92" viewBox="0 0 200 130" xmlns="http://www.w3.org/2000/svg">
+              <rect width="200" height="130" rx="12" fill="#f8fafc"/>
+              <text x="18" y="75" font-size="20" fill="#111827">${p.category === 'dragon' ? '🐉' : '🦖'}</text>
+            </svg>
+          </div>
+          <div style="flex:1">
+            <h4 class="title">${p.title}</h4>
+            <div class="muted">${p.desc}</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="price">$${p.price.toFixed(2)}</div>
+            </div>
+            <div class="controls">
+              <button onclick="addToCart(${p.id})">Add</button>
+              <button class="outline" onclick="viewDetails(${p.id})">View</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function addToCart(id){
+      const prod = products.find(x=>x.id===id);
+      const existing = cart.find(c=>c.id===id);
+      if(existing) existing.qty++;
+      else cart.push({id:prod.id,title:prod.title,price:prod.price,qty:1});
+      updateCartUI();
+    }
+
+    function updateCartUI(){
+      const count = cart.reduce((s,i)=>s+i.qty,0);
+      const cartCount = document.getElementById('cartCount');
+      if(count) {cartCount.style.display='block';cartCount.textContent=count;} else cartCount.style.display='none';
+      const items = document.getElementById('cartItems');
+      items.innerHTML = '';
+      cart.forEach(i=>{
+        const div = document.createElement('div');
+        div.style.display='flex';div.style.justifyContent='space-between';div.style.marginBottom='8px';
+        div.innerHTML = `<div>${i.title} <span class="muted">×${i.qty}</span></div><div>$${(i.price*i.qty).toFixed(2)}</div>`;
+        items.appendChild(div);
+      });
+      const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+      document.getElementById('cartTotal').textContent = `$${total.toFixed(2)}`;
+    }
+
+    document.getElementById('openCart').addEventListener('click', ()=>{
+      const modal = document.getElementById('cartModal');
+      modal.style.display = modal.style.display === 'none' || modal.style.display === '' ? 'block' : 'none';
+    });
+    document.getElementById('closeCart').addEventListener('click', ()=>document.getElementById('cartModal').style.display='none');
+    document.getElementById('checkoutBtn').addEventListener('click', ()=>{
+      if(cart.length===0){alert('Your cart is empty. Add a dragon or dinosaur!');return}
+      alert('Thanks! This demo doesn\'t process payments. Pretend you bought: ' + cart.map(i=>i.title+' ×'+i.qty).join(', '));
+      cart.length = 0; updateCartUI(); document.getElementById('cartModal').style.display='none';
+    });
+
+    function viewDetails(id){
+      const p = products.find(x=>x.id===id);
+      alert(p.title + '\n\n' + p.desc + '\n\nPrice: $' + p.price.toFixed(2));
+    }
+
+    // filters
+    document.getElementById('categoryFilter').addEventListener('change', ()=>applyFilters());
+    document.getElementById('sortFilter').addEventListener('change', ()=>applyFilters());
+
+    function applyFilters(){
+      const cat = document.getElementById('categoryFilter').value;
+      const sort = document.getElementById('sortFilter').value;
+      let list = products.slice();
+      if(cat!=='all') list = list.filter(p=>p.category===cat);
+      if(sort==='price-asc') list.sort((a,b)=>a.price-b.price);
+      if(sort==='price-desc') list.sort((a,b)=>b.price-a.price);
+      renderProducts(list);
+    }
+
+    // initial render
+    applyFilters(); updateCartUI();
+  </script>
+</body>
+</html>
